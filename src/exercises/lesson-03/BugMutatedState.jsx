@@ -13,8 +13,7 @@ export default function BugMutatedState() {
   let [count, setCount] = useState(0);
 
   function handleAdd() {
-    count++;
-    setCount(count);
+    setCount(count + 1);
   }
 
   return (
@@ -27,3 +26,6 @@ export default function BugMutatedState() {
 
 // Explanation:
 // (Write your explanation here)
+/**
+ * The code is mutating the state with count++, which is not being tracked properly. To fix it I have to update the state by adding 1 to setCount and getting rid of the count++ line.
+ */
