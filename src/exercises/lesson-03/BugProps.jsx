@@ -12,7 +12,7 @@
   Use the commented "Explanation" section at the bottom of this lesson's components.
 */
 //import the useState
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 export default function BugProps({ name = 'friend' }) {
   const [message, setMessage] = useState('Hello, ' + name);
