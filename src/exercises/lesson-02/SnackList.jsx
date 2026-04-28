@@ -6,7 +6,7 @@ const snacks = [
   { name: 'Fresh Mango', rank: 1 },
 ];
 
-const sortedSnacks = snacks.sort((a, b) => a.rank - b.rank);
+const sortedSnacks = snacks.toSorted((a, b) => a.rank - b.rank);
 
 const SnackList = () => {
   return (
