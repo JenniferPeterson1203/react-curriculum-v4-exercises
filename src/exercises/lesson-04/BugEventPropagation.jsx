@@ -6,7 +6,10 @@ export default function BugEventPropagation() {
     alert("RED BOX CLICKED ❌ Don't show me!");
   }
 
-  function handleInnerClick() {
+  function handleInnerClick(event) {
+    // 1. Stop the click from bubbling up to the parent <div>
+    event.stopPropagation();
+    // 2. Now only this alert will run
     alert('Button Clicked ✅');
   }
 
@@ -22,3 +25,7 @@ export default function BugEventPropagation() {
     </>
   );
 }
+
+/**
+ * The bug happens because of event bubbling in React. The click event on the button was propagating to the parent div, triggering both event handlers. I fixed it by using event.stopPropagation() inside the button click handler so only the inner action runs.
+ */
