@@ -14,11 +14,17 @@ export default function BugEffectLoop() {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    setCount(count + 1);
-  });
+    setCount((prev) => prev + 1);
+  }, []);
 
   return <p>Bug 1 Count: {count}</p>;
 }
 
 // Explanation:
-// (Write your explanation here)
+// This component is using useEffect to update the count when it mounts.
+/**
+ * The effect should only run once, when the component first renders.
+ * An empty dependency array (`[]`) tells React not to rerun the effect on every render.
+ * If the dependency array were missing, the effect would run after each render and
+ * cause repeated state updates and re-renders.
+ */

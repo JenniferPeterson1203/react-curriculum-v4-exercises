@@ -11,12 +11,16 @@
 
   Use the commented "Explanation" section at the bottom of this lesson's components.
 */
+//import the useState
+import { useState } from 'react';
 
 export default function BugProps({ name = 'friend' }) {
-  let message = 'Hello, ' + name;
+  const [message, setMessage] = useState('Hello, ' + name);
 
   function handleChange() {
-    message = 'Hi, ' + name + '!';
+    setMessage((prev) =>
+      prev === 'Hello, ' + name ? 'Hi, ' + name + '!' : 'Hello, ' + name
+    );
   }
 
   return (
@@ -29,3 +33,6 @@ export default function BugProps({ name = 'friend' }) {
 
 // Explanation:
 // (Write your explanation here)
+/**
+ * The message is stored in a regular variable, so the changes are not being tracked and so there are no updates when it’s modified. To fix this, we need to use useState and update the message with setMessage so that React re-renders.
+ */
